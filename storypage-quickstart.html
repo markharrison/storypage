@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>A story worth sharing</title>
+  <style>:root {
+  color-scheme: light;
+  --bg: #f8faf8; --surface: #fff; --soft: #e8f4eb; --text: #18251c;
+  --muted: #526357; --line: #d6e0d8; --accent: #176d36; --sidebar: 300px;
+  --card: #fff; --signal: #14843b; --primary-bg: #176d36; --primary-text: #fff;
+  --grid: #183e2410;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0d0b; --surface: #0d120f; --soft: #102b1c; --text: #eef2ef;
+  --muted: #a3ada6; --line: #28362d; --accent: #85e5a0;
+  --card: #0f1712; --signal: #0fbf3e; --primary-bg: #0fbf3e; --primary-text: #07180c;
+  --grid: #d4efdc08;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+button, select { font: inherit; }
+button, select { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 8px; padding: 8px 13px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.primary { color: var(--primary-text); background: var(--primary-bg); border-color: var(--primary-bg); font-weight: 650; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.sr-only, .skip { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.skip:focus { position: fixed; top: 12px; left: 12px; width: auto; height: auto; padding: 12px; clip-path: none; background: var(--surface); z-index: 20; }
+#reading-view { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); align-items: start; }
+.topbar { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 28px; border-bottom: 1px solid var(--signal); background: var(--bg); font-size: 13px; }
+.document-identity { min-width: 0; }
+.brand { color: var(--text); font-size: 24px; line-height: 1.3; font-weight: 650; text-decoration: none; letter-spacing: -.6px; display: flex; }
+.brand span { min-width: 0; overflow-wrap: anywhere; }
+.topbar .subtitle { margin: 4px 0 0; font-size: 12px; max-width: none; overflow-wrap: anywhere; }
+.sidebar { position: sticky; top: 0; min-width: 0; max-height: 100dvh; padding: 24px 16px; border-right: 1px solid var(--line); background: var(--bg); overflow-y: auto; }
+.nav-list, .nav-children { list-style: none; margin: 0; padding: 0; }
+.nav-list > li { border-bottom: 1px dashed var(--line); }
+.nav-list > li + li, .nav-children > li + li { margin-top: 0; }
+.sidebar nav a { display: block; border-left: 2px solid transparent; text-decoration: none; }
+.nav-section { padding: 16px 8px; color: var(--text); font-size: 16px; font-weight: 600; }
+.nav-group > summary { display: flex; align-items: center; gap: 12px; padding-right: 12px; cursor: pointer; list-style: none; }
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-group > summary .nav-section { flex: 1; min-width: 0; }
+.nav-chevron { width: 6px; height: 6px; flex: none; border-right: 1.5px solid var(--text); border-bottom: 1.5px solid var(--text); transform: rotate(45deg); }
+.nav-group[open] > summary .nav-chevron { transform: rotate(225deg); }
+.nav-children { padding: 0 0 16px 16px; }
+.nav-children a { padding: 6px 12px; color: var(--muted); font-size: 14px; }
+.sidebar nav a:hover, .sidebar nav a[aria-current] { color: var(--accent); }
+.sidebar nav a[aria-current] { background: var(--soft); }
+.sidebar nav a[aria-current] { border-left-color: var(--signal); }
+.page { min-width: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 64px 64px; }
+.actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+main { max-width: 1160px; margin: auto; padding: 32px; }
+.hero { padding: 36px 0 40px; }
+.hero::after { content: ""; display: block; width: 64px; height: 4px; background: var(--signal); margin-top: 30px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font: 12px/1.5 Consolas, monospace; text-transform: uppercase; letter-spacing: 1.5px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--signal); }
+h1, h2, h3, h4 { line-height: 1.2; overflow-wrap: anywhere; font-weight: 550; }
+.hero h1 { font-size: clamp(34px, 4vw, 56px); letter-spacing: -1.5px; max-width: 850px; margin: 18px 0; font-weight: 500; }
+.subtitle { font-size: 19px; color: var(--muted); max-width: 760px; }
+.story-section { padding-top: 40px; }
+.section-heading { display: flex; gap: 14px; align-items: center; font-size: 28px; letter-spacing: -.7px; }
+.section-number { border: 1px solid var(--signal); color: var(--accent); padding: 9px 11px; border-radius: 10px; font: 13px/1.5 Consolas, monospace; flex: none; }
+.slide { min-width: 0; overflow-wrap: anywhere; }
+.story-section > .slide { margin-top: 24px; padding: 28px 0; border-top: 1px solid var(--line); }
+.slide h2 { font-size: 25px; margin-top: 0; }
+.slide > :last-child, .card > :last-child { margin-bottom: 0; }
+.cards { display: grid; gap: 18px; margin: 20px 0; }
+.columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { min-width: 0; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.card h3 { margin-top: 0; font-size: 20px; }
+.card p { color: var(--muted); }
+img { display: block; max-width: 100%; max-height: 560px; object-fit: contain; margin: 20px auto; }
+table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { padding: 10px 14px; border: 1px solid var(--line); text-align: left; }
+th { background: var(--soft); }
+pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; white-space: pre; }
+code { font: .9em/1.6 Consolas, monospace; }
+blockquote { border-left: 3px solid var(--signal); margin-left: 0; padding: 8px 20px; color: var(--muted); background: var(--soft); }
+li + li { margin-top: 7px; }
+.page-footer { padding: 28px 32px; color: var(--muted); font-size: 12px; }
+body.presenting { overflow: hidden; }
+#presentation { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background-color: var(--bg); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 64px 64px; }
+.presentation-header, .presentation-footer { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 14px 22px; background: var(--surface); flex: none; }
+.presentation-header { border-bottom: 1px solid var(--line); }
+.presentation-footer { border-top: 1px solid var(--line); flex-wrap: wrap; }
+.presentation-header strong { overflow-wrap: anywhere; }
+#stage { position: relative; flex: 1; min-height: 0; overflow: auto; }
+#slide-host { position: absolute; transform-origin: top left; padding: 28px; }
+#slide-host .slide { padding: 32px; border-radius: 16px; background-color: var(--surface); border: 1px solid var(--line); }
+#slide-host .slide h2 { font-size: 32px; }
+#slide-host .hero h1 { font-size: 48px; }
+#slide-host img { max-height: 420px; }
+#picker { max-width: min(460px, 45vw); }
+#counter, .keyboard-hint { color: var(--muted); font-size: 13px; }
+#fit-warning { margin: 0; padding: 8px 22px; background: var(--soft); color: var(--text); font-size: 13px; }
+@media (max-width: 900px) {
+  #reading-view { display: block; }
+  .sidebar { position: static; width: auto; max-height: none; padding: 20px; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+  .topbar { padding: 16px 20px; flex-wrap: wrap; }
+  main { padding: 20px; }
+}
+@media (max-width: 650px) {
+  .cards { grid-template-columns: 1fr; }
+  .hero { padding: 24px 0 28px; }
+  .story-section > .slide { padding: 24px 0; }
+  .presentation-header, .presentation-footer { padding: 10px; gap: 8px; font-size: 13px; }
+  #picker { max-width: 100%; width: 100%; }
+  .keyboard-hint { display: none; }
+  #slide-host { padding: 16px; }
+  #slide-host .slide { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  :root { color-scheme: light; --bg: #fff; --surface: #fff; --text: #111; --muted: #333; --line: #aaa; --accent: #17492a; --soft: #f4f4f4; --card: #fff; --signal: #17492a; }
+  .sidebar, .topbar, .skip, .page-footer, #presentation { display: none !important; }
+  #reading-view { display: block; }
+  body, .page { margin: 0; background: #fff; color: #111; overflow: visible; }
+  main { max-width: none; padding: 0; }
+  .hero, .story-section > .slide { background: #fff; box-shadow: none; }
+  .card, img, tr { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { display: table; }
+  @page { margin: 16mm; }
+}
+</style>
+</head>
+<body>
+  <div id="reading-view">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="document-identity">
+        <a class="brand" href="#intro"><span>A story worth sharing</span></a>
+        <p class="subtitle">One Markdown source. A readable page and a presentation.</p>
+      </div>
+      <div class="actions">
+        <button id="theme" type="button" hidden>Switch to light theme</button>
+        <button id="print" type="button" hidden>Print</button>
+        <button id="present" class="primary" type="button" hidden>Present</button>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav aria-label="Sections"><ul class="nav-list"><li><details class="nav-group"><summary><a class="nav-section" href="#start-with-the-outcome">Start with the outcome</a><span class="nav-chevron" aria-hidden="true"></span></summary>
+<ul class="nav-children"><li><a href="#one-story-two-views">One story, two views</a></li>
+<li><a href="#three-practical-steps">Three practical steps</a></li></ul>
+</details></li>
+<li><details class="nav-group"><summary><a class="nav-section" href="#show-the-connections">Show the connections</a><span class="nav-chevron" aria-hidden="true"></span></summary>
+<ul class="nav-children"><li><a href="#from-source-to-story">From source to story</a></li>
+<li><a href="#compare-the-views">Compare the views</a></li></ul>
+</details></li>
+<li><details class="nav-group"><summary><a class="nav-section" href="#make-it-yours">Make it yours</a><span class="nav-chevron" aria-hidden="true"></span></summary>
+<ul class="nav-children"><li><a href="#your-next-action">Your next action</a></li></ul>
+</details></li></ul></nav>
+    </aside>
+    <div class="page">
+      <main id="main" tabindex="-1">
+        <article class="hero slide" id="intro" data-slide data-title="Introduction">
+          <p class="eyebrow">Storypage</p>
+          <h1>A story worth sharing</h1>
+          <p class="subtitle">One Markdown source. A readable page and a presentation.</p>
+        </article>
+        <section class="story-section" id="start-with-the-outcome">
+<h2 class="section-heading"><span class="section-number">01</span>Start with the outcome</h2>
+<article class="slide" data-slide data-title="Start with the outcome / One story, two views"><h2 id="one-story-two-views">One story, two views</h2>
+<p>Use the scrolling page for independent reading. Select <strong>Present</strong> for a guided
+conversation using the same content.</p>
+<blockquote>
+<p>This is sample content, not a claim about a real customer or campaign.</p>
+</blockquote>
+</article>
+<article class="slide" data-slide data-title="Start with the outcome / Three practical steps"><h2 id="three-practical-steps">Three practical steps</h2>
+<div class="cards columns-3"><article class="card"><h3 id="discover">Discover</h3>
+<p>Understand the audience and the decision they need to make.</p>
+</article>
+<article class="card"><h3 id="demonstrate">Demonstrate</h3>
+<p>Explain the idea with a relevant example or diagram.</p>
+</article>
+<article class="card"><h3 id="follow-up">Follow up</h3>
+<p>Agree a clear next step and an owner.</p>
+</article></div></article>
+</section>
+<section class="story-section" id="show-the-connections">
+<h2 class="section-heading"><span class="section-number">02</span>Show the connections</h2>
+<article class="slide" data-slide data-title="Show the connections / From source to story"><h2 id="from-source-to-story">From source to story</h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjI0MCIgdmlld0JveD0iMCAwIDEwMDAgMjQwIj4NCiAgPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iMjQwIiByeD0iMTgiIGZpbGw9IiMwYTBkMGIiLz4NCiAgPGcgZmlsbD0iIzBmMTcxMiIgc3Ryb2tlPSIjNjlkYjhjIiBzdHJva2Utd2lkdGg9IjIiPg0KICAgIDxyZWN0IHg9IjMwIiB5PSI3NSIgd2lkdGg9IjI1MCIgaGVpZ2h0PSI5MCIgcng9IjEyIi8+DQogICAgPHJlY3QgeD0iMzcwIiB5PSI3NSIgd2lkdGg9IjI1MCIgaGVpZ2h0PSI5MCIgcng9IjEyIi8+DQogICAgPHJlY3QgeD0iNzEwIiB5PSIzMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSI3NSIgcng9IjEyIi8+DQogICAgPHJlY3QgeD0iNzEwIiB5PSIxMzUiIHdpZHRoPSIyNjAiIGhlaWdodD0iNzUiIHJ4PSIxMiIvPg0KICA8L2c+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY5ZGI4YyIgc3Ryb2tlLXdpZHRoPSIzIj4NCiAgICA8cGF0aCBkPSJNMjgwIDEyMCBIMzU1IE0zNDUgMTEyIEwzNTUgMTIwIEwzNDUgMTI4Ii8+DQogICAgPHBhdGggZD0iTTYyMCAxMjAgSDY2MCBWNjggSDY5NSBNNjg1IDYwIEw2OTUgNjggTDY4NSA3NiIvPg0KICAgIDxwYXRoIGQ9Ik02NjAgMTIwIFYxNzMgSDY5NSBNNjg1IDE2NSBMNjk1IDE3MyBMNjg1IDE4MSIvPg0KICA8L2c+DQogIDxnIGZpbGw9IiNlZWYyZWYiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+DQogICAgPHRleHQgeD0iMTU1IiB5PSIxMjkiPk1hcmtkb3duIHNvdXJjZTwvdGV4dD4NCiAgICA8dGV4dCB4PSI0OTUiIHk9IjEyOSI+SFRNTCBTdG9yeXBhZ2U8L3RleHQ+DQogICAgPHRleHQgeD0iODQwIiB5PSI3NyI+UmVhZGluZyBwYWdlPC90ZXh0Pg0KICAgIDx0ZXh0IHg9Ijg0MCIgeT0iMTgyIj5QcmVzZW50YXRpb248L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Three stages: Markdown source becomes an HTML storypage, viewed as a page or presentation."></p>
+<p>Edit the Markdown, rebuild, and both views update together.</p>
+</article>
+<article class="slide" data-slide data-title="Show the connections / Compare the views"><h2 id="compare-the-views">Compare the views</h2>
+<table>
+<thead>
+<tr>
+<th>Reading page</th>
+<th>Presentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scroll at your own pace</td>
+<td>Advance one topic at a time</td>
+</tr>
+<tr>
+<td>Navigate using section links</td>
+<td>Navigate using arrows or the slide picker</td>
+</tr>
+<tr>
+<td>Print the complete document</td>
+<td>Exit returns to the reading position</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+<section class="story-section" id="make-it-yours">
+<h2 class="section-heading"><span class="section-number">03</span>Make it yours</h2>
+<article class="slide" data-slide data-title="Make it yours / Your next action"><h2 id="your-next-action">Your next action</h2>
+<ol>
+<li>Copy this Markdown to your own content folder.</li>
+<li>Copy the accompanying SVG if you keep its image reference.</li>
+<li>Replace the title, sections and cards.</li>
+<li>Ask Copilot to build it with <strong>mark-storypage</strong>.</li>
+</ol>
+<p>Read the <a href="https://www.markdownguide.org/basic-syntax/">Markdown Guide</a> for standard
+Markdown syntax. That external link needs an internet connection; the storypage
+itself does not.</p>
+</article>
+</section>
+      </main>
+      <footer class="page-footer">Created with mark-storypage</footer>
+    </div>
+  </div>
+  <div id="presentation" role="dialog" aria-modal="true" aria-labelledby="slide-title" hidden>
+    <header class="presentation-header">
+      <strong id="slide-title"></strong>
+      <button id="exit" type="button">Exit presentation</button>
+    </header>
+    <div id="stage"><div id="slide-host" tabindex="-1"></div></div>
+    <p id="fit-warning" role="status" hidden>Dense slide: scroll to read all content. Split this section into more slides for presenting.</p>
+    <footer class="presentation-footer">
+      <label for="picker" class="sr-only">Choose slide</label>
+      <select id="picker"></select>
+      <div class="actions">
+        <button id="previous" type="button">Previous</button>
+        <span id="counter" role="status" aria-live="polite"></span>
+        <button id="next" class="primary" type="button">Next</button>
+      </div>
+      <span class="keyboard-hint">Arrow keys navigate. Esc exits.</span>
+    </footer>
+  </div>
+  <script>(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const reading = get("reading-view");
+  const overlay = get("presentation");
+  const stage = get("stage");
+  const host = get("slide-host");
+  const slides = [...document.querySelectorAll("[data-slide]")];
+  const picker = get("picker");
+  let active = false;
+  let index = 0;
+  let slot;
+  let originalFocus;
+  let originalScroll = 0;
+  let disclosureState = [];
+  let frame;
+
+  slides.forEach((slide, number) => {
+    const option = document.createElement("option");
+    option.value = String(number);
+    option.textContent = `${number + 1}. ${slide.dataset.title}`;
+    picker.append(option);
+  });
+
+  function restore() {
+    disclosureState.forEach(([element, open]) => { element.open = open; });
+    disclosureState = [];
+    if (slot) {
+      slot.replaceWith(host.firstElementChild);
+      slot = undefined;
+    }
+  }
+
+  function fit() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      if (!active) return;
+      const width = Math.min(1100, Math.max(320, stage.clientWidth - 24));
+      host.style.width = `${width}px`;
+      host.style.transform = "none";
+      const height = host.offsetHeight;
+      const availableHeight = stage.clientHeight - 24;
+      const ideal = Math.min(1.2, (stage.clientWidth - 24) / width, availableHeight / height);
+      const dense = ideal < .8;
+      const warning = get("fit-warning");
+      if (warning.hidden === dense) warning.hidden = !dense;
+      // Dense slides remain scrollable rather than becoming illegible or clipped.
+      const scale = Math.max(.8, ideal);
+      host.style.transform = `scale(${scale})`;
+      host.style.left = `${Math.max(0, (stage.clientWidth - width * scale) / 2)}px`;
+      host.style.top = `${Math.max(0, (stage.clientHeight - height * scale) / 2)}px`;
+    });
+  }
+
+  function show(number) {
+    restore();
+    index = Math.max(0, Math.min(number, slides.length - 1));
+    const slide = slides[index];
+    slot = document.createComment("storypage slide location");
+    slide.before(slot);
+    host.append(slide);
+    disclosureState = [...slide.querySelectorAll("details")].map(element => [element, element.open]);
+    disclosureState.forEach(([element]) => { element.open = true; });
+    picker.value = String(index);
+    get("slide-title").textContent = slide.dataset.title;
+    get("counter").textContent = `${index + 1} / ${slides.length}`;
+    get("previous").disabled = index === 0;
+    get("next").disabled = index === slides.length - 1;
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+    fit();
+    host.focus({ preventScroll: true });
+  }
+
+  function start() {
+    originalFocus = document.activeElement;
+    originalScroll = window.scrollY;
+    active = true;
+    overlay.hidden = false;
+    reading.inert = true;
+    document.body.classList.add("presenting");
+    show(0);
+  }
+
+  function exit() {
+    if (!active) return;
+    active = false;
+    cancelAnimationFrame(frame);
+    restore();
+    overlay.hidden = true;
+    reading.inert = false;
+    document.body.classList.remove("presenting");
+    originalFocus?.focus({ preventScroll: true });
+    window.scrollTo({ top: originalScroll, behavior: "instant" });
+  }
+
+  ["theme", "print", "present"].forEach(id => { get(id).hidden = false; });
+  get("theme").textContent = `Switch to ${document.documentElement.dataset.theme === "dark" ? "light" : "dark"} theme`;
+  get("theme").addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme !== "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    get("theme").textContent = `Switch to ${dark ? "light" : "dark"} theme`;
+  });
+  get("present").addEventListener("click", start);
+  get("exit").addEventListener("click", exit);
+  get("previous").addEventListener("click", () => show(index - 1));
+  get("next").addEventListener("click", () => show(index + 1));
+  picker.addEventListener("change", () => show(Number(picker.value)));
+  overlay.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    const targetSlide = target?.closest("[data-slide]") ?? target?.querySelector("[data-slide]");
+    const targetIndex = slides.indexOf(targetSlide);
+    if (targetIndex < 0) return;
+    event.preventDefault();
+    show(targetIndex);
+  });
+  document.addEventListener("keydown", event => {
+    if (!active || event.defaultPrevented) return;
+    if (event.key === "Escape") { event.preventDefault(); exit(); return; }
+    if (event.key === "Tab") {
+      const controls = [...overlay.querySelectorAll('button:not(:disabled), select, a[href], input, textarea, summary, [tabindex="0"]')]
+        .filter(element => element.getClientRects().length > 0);
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === host)) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+      return;
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey ||
+      event.target.closest("button, a, input, textarea, select, summary, [contenteditable]")) return;
+    const forward = ["ArrowRight", "ArrowDown", "PageDown", " "];
+    const backward = ["ArrowLeft", "ArrowUp", "PageUp"];
+    let next;
+    if (forward.includes(event.key)) next = index + 1;
+    if (backward.includes(event.key)) next = index - 1;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = slides.length - 1;
+    if (next !== undefined) { event.preventDefault(); show(next); }
+  });
+  window.addEventListener("resize", fit);
+  host.addEventListener("load", fit, true);
+  host.addEventListener("toggle", fit, true);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(fit);
+    observer.observe(host);
+    observer.observe(stage);
+  }
+  const printState = new Map();
+  window.addEventListener("beforeprint", () => {
+    exit();
+    document.querySelectorAll("details").forEach(element => {
+      printState.set(element, element.open);
+      element.open = true;
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    printState.forEach((open, element) => { element.open = open; });
+    printState.clear();
+  });
+  get("print").addEventListener("click", () => { exit(); window.print(); });
+  const nav = reading.querySelector(".sidebar nav");
+  const links = [...nav.querySelectorAll("a")];
+  const targets = links.map(link => ({ link, target: get(decodeURIComponent(link.hash.slice(1))) }));
+  let currentLink;
+  let navigationFrame;
+
+  function markCurrent(link) {
+    if (link === currentLink) return;
+    currentLink = link;
+    links.forEach(item => {
+      if (item === link) item.setAttribute("aria-current", "location");
+      else item.removeAttribute("aria-current");
+    });
+    const group = link?.closest(".nav-group");
+    if (group) group.open = true;
+  }
+
+  function updateNavigation() {
+    cancelAnimationFrame(navigationFrame);
+    navigationFrame = requestAnimationFrame(() => {
+      if (active) return;
+      const threshold = Math.min(160, window.innerHeight * .25);
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd ? targets.at(-1) : targets.findLast(({ target }) => target.getBoundingClientRect().top <= threshold);
+      markCurrent(current?.link);
+    });
+  }
+
+  function followHash() {
+    const link = links.find(item => item.hash === window.location.hash);
+    if (link) {
+      const group = link.closest(".nav-group");
+      if (group) group.open = true;
+      markCurrent(link);
+    }
+  }
+
+  nav.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    const group = link.closest(".nav-group");
+    if (group) group.open = true;
+    markCurrent(link);
+  });
+  window.addEventListener("hashchange", followHash);
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  window.addEventListener("resize", updateNavigation);
+  window.addEventListener("load", updateNavigation);
+  followHash();
+  updateNavigation();
+})();
+</script>
+</body>
+</html>

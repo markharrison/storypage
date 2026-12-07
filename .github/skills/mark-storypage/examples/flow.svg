@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240">
+  <rect width="1000" height="240" rx="18" fill="#0a0d0b"/>
+  <g fill="#0f1712" stroke="#69db8c" stroke-width="2">
+    <rect x="30" y="75" width="250" height="90" rx="12"/>
+    <rect x="370" y="75" width="250" height="90" rx="12"/>
+    <rect x="710" y="30" width="260" height="75" rx="12"/>
+    <rect x="710" y="135" width="260" height="75" rx="12"/>
+  </g>
+  <g fill="none" stroke="#69db8c" stroke-width="3">
+    <path d="M280 120 H355 M345 112 L355 120 L345 128"/>
+    <path d="M620 120 H660 V68 H695 M685 60 L695 68 L685 76"/>
+    <path d="M660 120 V173 H695 M685 165 L695 173 L685 181"/>
+  </g>
+  <g fill="#eef2ef" font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle">
+    <text x="155" y="129">Markdown source</text>
+    <text x="495" y="129">HTML Storypage</text>
+    <text x="840" y="77">Reading page</text>
+    <text x="840" y="182">Presentation</text>
+  </g>
+</svg>

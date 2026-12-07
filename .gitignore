@@ -1,0 +1,3 @@
+node_modules/
+.playwright-mcp/
+/skills/mark-storypage/examples/sample-story.html

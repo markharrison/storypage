@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>{{TITLE}}</title>
+  <style>{{CSS}}</style>
+</head>
+<body>
+  <div id="reading-view">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="document-identity">
+        <a class="brand" href="#intro"><span>{{TITLE}}</span></a>
+        {{SUBTITLE}}
+      </div>
+      <div class="actions">
+        <button id="theme" type="button" hidden>Switch to light theme</button>
+        <button id="print" type="button" hidden>Print</button>
+        <button id="present" class="primary" type="button" hidden>Present</button>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav aria-label="Sections">{{NAV}}</nav>
+    </aside>
+    <div class="page">
+      <main id="main" tabindex="-1">
+        <article class="hero slide" id="intro" data-slide data-title="Introduction">
+          <p class="eyebrow">Storypage</p>
+          <h1>{{TITLE}}</h1>
+          {{SUBTITLE}}
+        </article>
+        {{CONTENT}}
+      </main>
+      <footer class="page-footer">Created with mark-storypage</footer>
+    </div>
+  </div>
+  <div id="presentation" role="dialog" aria-modal="true" aria-labelledby="slide-title" hidden>
+    <header class="presentation-header">
+      <strong id="slide-title"></strong>
+      <button id="exit" type="button">Exit presentation</button>
+    </header>
+    <div id="stage"><div id="slide-host" tabindex="-1"></div></div>
+    <p id="fit-warning" role="status" hidden>Dense slide: scroll to read all content. Split this section into more slides for presenting.</p>
+    <footer class="presentation-footer">
+      <label for="picker" class="sr-only">Choose slide</label>
+      <select id="picker"></select>
+      <div class="actions">
+        <button id="previous" type="button">Previous</button>
+        <span id="counter" role="status" aria-live="polite"></span>
+        <button id="next" class="primary" type="button">Next</button>
+      </div>
+      <span class="keyboard-hint">Arrow keys navigate. Esc exits.</span>
+    </footer>
+  </div>
+  <script>{{JS}}</script>
+</body>
+</html>

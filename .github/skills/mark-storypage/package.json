@@ -1,0 +1,14 @@
+{
+  "name": "mark-storypage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:example": "node scripts/build.mjs --input examples/sample-story.md --output examples/sample-story.html --force",
+    "test": "node --test tests/build.test.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0",
+    "yaml": "^2.8.1"
+  }
+}
